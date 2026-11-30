@@ -1,0 +1,57 @@
+/* Tools section (orbit). Colors are scoped here so it works in any project. */
+.tools {
+  --onyx: #01010d; --indigo: #6331fb; --mint: #88f9c0;
+  position: relative; overflow: hidden; background: var(--onyx); color: #fff;
+  padding: 110px 24px; font-family: 'Inter', system-ui, sans-serif;
+}
+.tools *, .tools *::before, .tools *::after { box-sizing: border-box; }
+.tl-glow { position: absolute; right: 8%; top: 50%; width: 900px; height: 900px; transform: translate(0, -50%);
+  background: radial-gradient(circle, rgba(99, 49, 251, 0.42) 0%, rgba(99, 49, 251, 0.12) 48%, transparent 70%); pointer-events: none; }
+.tl-grid-bg { position: absolute; inset: 0; opacity: 0.06; pointer-events: none;
+  background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px);
+  background-size: 72px 72px; -webkit-mask-image: radial-gradient(ellipse 70% 70% at 65% 50%, #000, transparent 80%); mask-image: radial-gradient(ellipse 70% 70% at 65% 50%, #000, transparent 80%); }
+.tl-inner { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; }
+
+.tl-kicker { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.22em; color: var(--mint); margin-bottom: 18px; }
+.tl-h2 { margin: 0; font-weight: 400; line-height: 1; }
+.tl-light { display: block; font-family: 'Crimson Text', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(44px, 5.4vw, 72px); }
+.tl-bold { display: block; font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; color: var(--mint); font-size: clamp(76px, 10vw, 140px); line-height: 0.95; }
+.tl-copy p { margin: 22px 0 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: rgba(255, 255, 255, 0.75); }
+
+/* orbit: everything is sized from --size */
+.tl-orbit { --size: min(560px, 86vw); --icon: calc(var(--size) * 0.112); position: relative; width: var(--size); height: var(--size); flex: none; }
+.tl-dash { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1.5px dashed rgba(255, 255, 255, 0.22); transform: translate(-50%, -50%); }
+.tl-dash-inner { width: calc(var(--size) * 0.457); height: calc(var(--size) * 0.457); }
+.tl-dash-outer { width: calc(var(--size) * 0.779); height: calc(var(--size) * 0.779); }
+.tl-core { position: absolute; left: 50%; top: 50%; width: calc(var(--size) * 0.27); height: calc(var(--size) * 0.27); transform: translate(-50%, -50%);
+  border-radius: 50%; display: grid; place-items: center; text-align: center;
+  background: radial-gradient(circle at 35% 30%, #a78bff, #6331fb 55%, #2a1594); box-shadow: 0 0 70px rgba(99, 49, 251, 0.8);
+  font-family: 'Crimson Text', Georgia, serif; font-style: italic; font-weight: 600; font-size: calc(var(--size) * 0.046); line-height: 1.05; }
+
+.tl-ring { position: absolute; inset: 0; animation: tl-spin 46s linear infinite; pointer-events: none; }
+.tl-ring-outer { animation-duration: 70s; animation-direction: reverse; }
+.tl-ring-inner { --r: calc(var(--size) * 0.2285); }
+.tl-ring-outer { --r: calc(var(--size) * 0.389); }
+.tl-slot { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateX(var(--r)) rotate(var(--na)); }
+/* counter-spin keeps icons upright while the ring turns */
+.tl-upright { position: absolute; left: 0; top: 0; width: 0; height: 0; animation: tl-spin 46s linear infinite reverse; }
+.tl-ring-outer .tl-upright { animation-duration: 70s; animation-direction: normal; }
+.tl-item { position: absolute; left: calc(var(--icon) / -2); top: calc(var(--icon) / -2); width: var(--icon); height: var(--icon); padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.tl-item img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(1, 1, 13, 0.5)); }
+.tl-item:hover, .tl-item:focus-visible { transform: scale(1.22); outline: none; z-index: 5; }
+.tl-tip { position: absolute; left: 50%; top: calc(100% + 8px); transform: translate(-50%, 6px); opacity: 0; pointer-events: none; white-space: nowrap; z-index: 6;
+  padding: 8px 14px; border-radius: 12px; background: var(--mint); color: var(--onyx); font-size: 12px; font-weight: 600; text-align: center; transition: opacity 0.2s, transform 0.2s; }
+.tl-tip b { display: block; font-size: 13px; font-weight: 800; }
+.tl-item:hover .tl-tip, .tl-item:focus-visible .tl-tip { opacity: 1; transform: translate(-50%, 0); }
+/* pause the whole orbit while the pointer is on it */
+.tl-orbit:hover .tl-ring, .tl-orbit:hover .tl-upright, .tl-orbit:focus-within .tl-ring, .tl-orbit:focus-within .tl-upright { animation-play-state: paused; }
+.tl-static .tl-ring, .tl-static .tl-upright { animation: none; }
+@keyframes tl-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .tl-ring, .tl-upright { animation: none; } }
+
+@media (max-width: 980px) {
+  .tl-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 56px; }
+  .tl-copy p { margin-left: auto; margin-right: auto; }
+  .tl-glow { right: 50%; transform: translate(50%, 20%); }
+}
+@media (max-width: 600px) { .tools { padding: 80px 16px; } .tl-tip { font-size: 11px; padding: 6px 10px; } }

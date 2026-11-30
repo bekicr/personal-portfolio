@@ -1,0 +1,7 @@
+# Forward the Authorization header to PHP (needed to read the Bearer token
+# on some Apache setups that strip it before it reaches the script).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>

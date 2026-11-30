@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.trae-html-share-packages/
+.screenshots/
+/.agent/
+/.trae/
+/services-section-for-trae/
+/tools-about-for-trae/
+/work-for-antigravity/
+/_check.mjs
+/_debug.mjs
+/_hero_check.js
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Runtime uploads
+api/uploads/*
+!api/uploads/.htaccess
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

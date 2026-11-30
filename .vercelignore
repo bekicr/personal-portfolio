@@ -1,0 +1,4 @@
+# Frontend-only deploy: never upload the PHP backend or its DB seed.
+api/
+dist/
+_check.mjs

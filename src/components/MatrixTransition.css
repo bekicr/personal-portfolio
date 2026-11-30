@@ -1,0 +1,17 @@
+/* Decorative Matrix-code transition between the Hero and Services sections. */
+.matrix-transition {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 30vh, 320px);
+  background: #01010d;
+  overflow: hidden;
+  /* fade into the neighbouring sections so it reads as a transition, not a band */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 74%, transparent 100%);
+}
+
+.matrix-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,6 @@
+# Never execute anything inside the uploads folder — serve files as-is only.
+php_flag engine off
+<FilesMatch "\.(php|phtml|phar|php[0-9])$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
