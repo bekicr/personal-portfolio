@@ -47,7 +47,10 @@ export async function api(path, { method = 'GET', body, auth = false } = {}) {
     data = await res.json()
   } catch {}
 
-  if (!res.ok || (data && data.ok === false)) {
+  // data === null means the endpoint did not return JSON (e.g. the static host
+  // answered /api/* with index.html). Treat it as unavailable so callers fall
+  // back to the bundled default content instead of crashing.
+  if (!res.ok || data === null || (data && data.ok === false)) {
     throw new Error((data && data.error) || `Request failed (${res.status}).`)
   }
   return data
