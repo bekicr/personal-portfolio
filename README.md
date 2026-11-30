@@ -1,6 +1,6 @@
-# Bereket Hailu — Personal Portfolio
+# personal-portfolio
 
-A React portfolio built with Vite, Framer Motion, and Lenis. The PHP and MySQL API in `api/` powers the admin portal, contact inbox, and editable portfolio content.
+Bereket Hailu's React portfolio, built with Vite, Framer Motion, and Lenis. The PHP and MySQL API in `api/` powers the admin portal, contact inbox, and editable portfolio content.
 
 ## Run the portfolio
 
