@@ -7,7 +7,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1]
 
 export default function Work() {
   const { categories, projects: allProjects, workIntro, tools } = usePortfolio()
-  const projects = allProjects.filter((p) => p.published !== false)
+  const projects = allProjects.filter((p) => p.published !== false && p.sample !== true)
   const toolById = Object.fromEntries(tools.map((t) => [t.id, t]))
   const catLabel = (id) => categories.find((c) => c.id === id)?.label || id
   const ref = useRef(null)
@@ -61,7 +61,7 @@ export default function Work() {
                 layout
                 type="button"
                 key={p.id}
-                className="wk-card"
+                className={`wk-card${p.image ? '' : ' wk-card--text'}`}
                 initial={reduce ? false : { opacity: 0, y: 40, scale: 0.96 }}
                 animate={show ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 40, scale: 0.96 }}
                 exit={{ opacity: 0, scale: 0.92 }}
@@ -69,13 +69,17 @@ export default function Work() {
                 onClick={() => setOpen(p)}
                 aria-label={`Open project: ${p.title}`}
               >
-                <span className="wk-media">
-                  <img src={p.image} alt="" loading="lazy" />
-                  <span className="wk-view">View project <i>&rarr;</i></span>
-                </span>
+                {p.image && (
+                  <span className="wk-media">
+                    <img src={p.image} alt="" loading="lazy" />
+                    <span className="wk-view">View project <i>&rarr;</i></span>
+                  </span>
+                )}
                 <span className="wk-meta">
                   <span className="wk-cat">{catLabel(p.category)}</span>
                   <span className="wk-title">{p.title}</span>
+                  {!p.image && <span className="wk-description">{p.description}</span>}
+                  {!p.image && <span className="wk-text-action">Open project <i>&rarr;</i></span>}
                 </span>
               </motion.button>
             ))}
@@ -85,13 +89,16 @@ export default function Work() {
         {list.length === 0 && <p className="wk-empty">Projects coming soon.</p>}
       </div>
 
-      <AnimatePresence>{open && <Modal project={open} onClose={() => setOpen(null)} />}</AnimatePresence>
+      <AnimatePresence>
+        {open && <Modal project={open} categoryLabel={catLabel(open.category)} tools={tools} onClose={() => setOpen(null)} />}
+      </AnimatePresence>
     </section>
   )
 }
 
-function Modal({ project: p, onClose }) {
+function Modal({ project: p, categoryLabel, tools, onClose }) {
   const closeRef = useRef(null)
+  const toolById = Object.fromEntries(tools.map((tool) => [tool.id, tool]))
   useEffect(() => {
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -112,14 +119,23 @@ function Modal({ project: p, onClose }) {
         transition={{ duration: 0.4, ease: EASE_OUT }} onClick={(e) => e.stopPropagation()}
       >
         <button ref={closeRef} className="wk-close" onClick={onClose} aria-label="Close">&times;</button>
-        <div className="wk-m-media">
-          {p.video ? <video src={p.video} poster={p.image} controls playsInline /> : <img src={p.image} alt={p.title} />}
+        <div className={`wk-m-media${p.image || p.video ? '' : ' wk-m-no-image'}`}>
+          {p.video ? (
+            <video src={p.video} poster={p.image || undefined} controls playsInline />
+          ) : p.image ? (
+            <img src={p.image} alt={p.title} />
+          ) : (
+            <div className="wk-m-project-title">
+              <span>{categoryLabel} project</span>
+              <strong>{p.title}</strong>
+            </div>
+          )}
         </div>
         <div className="wk-m-body">
-          <span className="wk-cat">{catLabel(p.category)}{p.year ? ` · ${p.year}` : ''}</span>
+          <span className="wk-cat">{categoryLabel}{p.year ? ` · ${p.year}` : ''}</span>
           <h3>{p.title}</h3>
           <p>{p.description}</p>
-          {p.tools.length > 0 && (
+          {p.tools?.length > 0 && (
             <div className="wk-m-tools">
               <span className="wk-m-label">Tools used</span>
               <ul>
@@ -129,9 +145,18 @@ function Modal({ project: p, onClose }) {
               </ul>
             </div>
           )}
-          {p.link?.url && (
-            <a className="wk-btn" href={p.link.url} target="_blank" rel="noopener noreferrer">{p.link.label} <i>&#8599;</i></a>
-          )}
+          <div className="wk-project-links">
+            {p.demoUrl && (
+              <a className="wk-btn" href={p.demoUrl} target="_blank" rel="noopener noreferrer">
+                Visit live demo <i>&#8599;</i>
+              </a>
+            )}
+            {p.link?.url && (
+              <a className="wk-btn" href={p.link.url} target="_blank" rel="noopener noreferrer">
+                {p.link.label} <i>&#8599;</i>
+              </a>
+            )}
+          </div>
         </div>
       </motion.div>
     </motion.div>

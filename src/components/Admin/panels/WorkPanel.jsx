@@ -9,7 +9,7 @@ const EMPTY_PROJECT = {
   year: '2026',
   sample: false,
   description: '',
-  image: '/assets/work/web-1.jpg',
+  image: '',
   video: '',
   tools: [],
   link: { label: 'Visit live site', url: '' },
@@ -35,6 +35,7 @@ export default function WorkPanel({ notify }) {
   const openEdit = (project) => {
     setEditing({
       ...project,
+      image: project.image || '',
       tools: [...(project.tools || [])],
       link: { ...(project.link || { label: 'Visit live site', url: '' }) },
     })
@@ -155,7 +156,7 @@ export default function WorkPanel({ notify }) {
           {visible.map((p) => (
             <div key={p.id} className="adm-proj-card">
               <div className="adm-proj-img">
-                <img src={p.image} alt={p.title} />
+                {p.image ? <img src={p.image} alt={p.title} /> : <div className="adm-proj-img-empty">No cover image</div>}
                 {p.sample && <span className="adm-sample-tag">SAMPLE</span>}
               </div>
               <div className="adm-proj-body">
@@ -238,7 +239,9 @@ export default function WorkPanel({ notify }) {
               <div className="adm-field adm-field-full">
                 <label>Cover Image (4:3 recommended)</label>
                 <div className="adm-upload-row">
-                  <img src={editing.image} alt="" className="adm-thumb-sm" />
+                  {editing.image
+                    ? <img src={editing.image} alt="" className="adm-thumb-sm" />
+                    : <div className="adm-thumb-sm adm-thumb-empty">No cover</div>}
                   <input
                     type="text"
                     value={editing.image}

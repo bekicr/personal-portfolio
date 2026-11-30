@@ -193,35 +193,8 @@ export default function Hero() {
               className="hero-icon-row flex flex-col items-center text-center lg:items-end lg:text-right"
             />
 
-            {/* services list */}
-            <motion.ul
-              {...fade(1.4)}
-              className="flex w-full max-w-[280px] flex-col gap-3.5 text-center lg:max-w-none lg:items-end lg:text-right"
-            >
-              {hero.serviceList.map((service) => (
-                <li
-                  key={service}
-                  className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/85 transition-colors duration-500 hover:text-mint"
-                >
-                  {service}
-                </li>
-              ))}
-            </motion.ul>
           </div>
         </div>
-
-        {/* ---------- bottom strip (normal flow, at the very bottom) ---------- */}
-        <motion.div
-          {...fade(1.5)}
-          className="mx-auto mt-8 flex w-full max-w-[1312px] flex-col items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-white/50 lg:mt-10 lg:flex-row lg:justify-between"
-        >
-          <span>{hero.strip[0]}</span>
-          <span className="flex items-center gap-2.5 text-white/85">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-mint shadow-[0_0_12px_#88F9C0]" />
-            {hero.strip[1]}
-          </span>
-          <span>{hero.strip[2]}</span>
-        </motion.div>
       </div>
     </section>
   )

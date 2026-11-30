@@ -7,10 +7,10 @@ export const about = {
     { text: 'by nature.', style: 'bold' },
   ],
   intro:
-    "I'm Bereket, a Computer Science graduate from Addis Ababa who builds websites and makes the content that gets them noticed.",
+    "I'm Bereket, a Computer Science graduate who builds responsive websites and creates engaging digital content.",
   bio: [
-    'I started in code. At Arsi University I learned how to break problems down, and I still work that way. Today I build clean, responsive interfaces with React and Tailwind, turning Figma designs into sites that feel good to use.',
-    "Outside the code editor, I edit videos, design visuals, and write scripts. I've run social media for a university tech club, planned content, designed posters, and promoted events. I like work that looks sharp and has a clear purpose, whether it's a landing page or a 30-second reel.",
+    'I turn ideas and Figma designs into clean, responsive websites using React and Tailwind.',
+    'I also create videos, graphics, and social content, bringing technical skill and visual storytelling together.',
   ],
   photo: '/assets/about/cutout.png',
   photoAlt: 'Portrait of Bereket Hailu',
